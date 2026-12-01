@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Courses Management System</title>
+<style>
+:root{--p:#7c3aed;--pd:#5b21b6;--pl:#ede9fe;--bg:#f6f5fb;--card:#fff;--tx:#1f1b2e;--mu:#7a7590;--bd:#ece9f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr 290px;gap:18px;padding:18px;min-height:100vh}
+.panel{background:var(--card);border-radius:20px;padding:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--pd);margin-bottom:28px}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal}
+.side h4{font-size:12px;color:var(--mu);font-weight:600;margin:22px 0 8px;letter-spacing:.04em}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;color:#3d3853;text-align:left}
+.nav button:hover{background:var(--bg)}
+.nav button.on{color:var(--p);font-weight:600;background:var(--pl)}
+.nav .out{color:#e5484d}
+.friend{display:flex;gap:10px;align-items:center;padding:7px 0}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b21b6);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.friend small,.mini small{display:block;color:var(--mu);font-size:11px}
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.top{display:flex;gap:12px}
+.top input{flex:1;padding:13px 16px;border:1px solid var(--bd);border-radius:12px;background:#fff;font:inherit}
+.top select{padding:0 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;font:inherit}
+.hero{background:var(--p);color:#fff;border-radius:20px;padding:34px;position:relative;overflow:hidden}
+.hero small{font-size:11px;opacity:.85}
+.hero h1{font-size:28px;line-height:1.25;margin:8px 0 22px;max-width:380px}
+.hero .join{background:#111;color:#fff;border-radius:20px;padding:9px 16px}
+.hero::after{content:"✦";position:absolute;right:50px;top:10px;font-size:150px;opacity:.18}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.stat .ic{width:40px;height:40px;border-radius:50%;background:var(--pl);display:grid;place-items:center;flex:none}
+.stat small{color:var(--mu);display:block}
+.stat b{font-size:15px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec h3{font-size:16px}
+.sec a{color:var(--p);font-size:12px;cursor:pointer;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.course{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.thumb{height:110px;border-radius:12px;display:grid;place-items:center;font-size:40px;color:#fff;font-weight:800}
+.tag{align-self:flex-start;background:var(--pl);color:var(--p);font-size:10px;padding:3px 9px;border-radius:10px;font-weight:600}
+.course h5{font-size:13px;line-height:1.35}
+.bar{height:6px;background:#e5e2f0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:6px}
+.course .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{background:var(--p);color:#fff;border-radius:14px;padding:6px 14px;font-size:12px;font-weight:600}
+.btn:hover{background:var(--pd)}
+.btn.ghost{background:var(--pl);color:var(--p)}
+.btn.done{background:#dcfce7;color:#15803d}
+.tbl{background:#fff;border-radius:18px;padding:8px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:11px;color:var(--mu);font-weight:600;padding:12px 8px}
+td{padding:12px 8px;border-top:1px solid var(--bd);font-size:13px}
+.pill{background:var(--pl);color:var(--p);font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600}
+.right{text-align:center}
+.ring{width:88px;height:88px;border-radius:50%;margin:10px auto 8px;background:conic-gradient(var(--p) calc(var(--v)*1%),#e5e2f0 0);display:grid;place-items:center}
+.ring span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--pd);font-size:18px}
+.right p{color:var(--mu);font-size:12px;margin-top:4px}
+.chart{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:110px;margin:22px 0}
+.chart i{width:20px;border-radius:4px 4px 0 0;background:linear-gradient(var(--p),#c4b5fd)}
+.mini{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 0;border-top:1px solid var(--bd)}
+.mini div:nth-child(2){flex:1}
+.view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+.list{background:#fff;border-radius:18px;padding:6px 18px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}
+.item:first-child{border-top:0}
+.item small{color:var(--mu);display:block;margin-top:2px}
+.form{background:#fff;border-radius:18px;padding:22px;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.form input,.form select{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:1100px){.app{grid-template-columns:200px 1fr}.right-p{display:none}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.side{order:2}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel side">
+    <div class="logo"><i>✦</i>E-Courses</div>
+    <h4>OVERVIEW</h4>
+    <nav class="nav" id="nav">
+      <button data-v="dash" class="on">🏠 Dashboard</button>
+      <button data-v="courses">📚 My courses</button>
+      <button data-v="tasks">📝 Quizzes &amp; assignments</button>
+      <button data-v="books">📖 E-textbooks</button>
+      <button data-v="cert">🎓 Certificates</button>
+    </nav>
+    <h4>CLASSMATES</h4>
+    <div class="friend"><div class="av">TN</div><div>Thejas N S<small>Section C</small></div></div>
+    <div class="friend"><div class="av">TS</div><div>Thuljapur Shashanth<small>Section C</small></div></div>
+    <div class="friend"><div class="av">TR</div><div>Thushar R<small>Section C</small></div></div>
+    <h4>SETTINGS</h4>
+    <nav class="nav"><button id="account">⚙️ Account</button><button class="out" id="logout">↪ Logout</button></nav>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <input id="q" type="search" placeholder="Search your course here…" aria-label="Search courses">
+      <select id="cat" aria-label="Filter by category"><option value="">All</option><option>Frontend</option><option>Backend</option><option>Database</option><option>AI/ML</option></select>
+    </div>
+
+    <section class="view" id="dash">
+      <div class="hero"><small>ONLINE COURSE</small><h1>Sharpen your skills with college-approved online courses</h1><button class="join" data-go="courses">Browse courses</button></div>
+      <div class="stats">
+        <div class="stat"><div class="ic">📘</div><div><small>Courses enrolled</small><b id="s1">0</b></div></div>
+        <div class="stat"><div class="ic">✅</div><div><small>Assignments submitted</small><b id="s2">0</b></div></div>
+        <div class="stat"><div class="ic">🏅</div><div><small>Certificates earned</small><b id="s3">0</b></div></div>
+      </div>
+      <div><div class="sec"><h3>Continue learning</h3><a data-go="courses">See all</a></div><div class="grid" id="cont"></div></div>
+      <div><div class="sec"><h3>Your instructors</h3></div>
+        <div class="tbl"><table><thead><tr><th>Instructor</th><th>Type</th><th>Course</th><th>Details</th></tr></thead><tbody id="ins"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="courses">
+      <div class="sec"><h3>All courses</h3><span id="cnt" style="color:var(--mu)"></span></div>
+      <div class="grid" id="all"></div>
+    </section>
+
+    <section class="view" id="tasks">
+      <div class="sec"><h3>Quizzes &amp; assignments</h3></div>
+      <div class="list" id="tl"></div>
+    </section>
+
+    <section class="view" id="books">
+      <div class="sec"><h3>E-textbooks (online &amp; offline courses)</h3></div>
+      <div class="list" id="bl"></div>
+    </section>
+
+    <section class="view" id="cert">
+      <div class="sec"><h3>Certificates</h3></div>
+      <div class="list" id="cl"></div>
+    </section>
+
+    <section class="view on" id="login">
+      <div class="sec"><h3 id="ltitle">Sign in</h3></div>
+      <div class="form">
+        <input id="nm" type="text" placeholder="Full name" aria-label="Full name" hidden>
+        <input id="em" type="email" placeholder="Email" aria-label="Email">
+        <input id="pw" type="password" placeholder="Password" aria-label="Password">
+        <select id="role" aria-label="Role"><option>Student</option><option>Instructor</option><option>Admin</option></select>
+        <button class="btn" id="signin">Sign in</button>
+        <a id="swap" style="color:var(--p);font-size:12px;cursor:pointer;text-decoration:underline">New here? Create an account</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel right right-p">
+    <div style="display:flex;justify-content:space-between"><b>Your profile</b><span>⋮</span></div>
+    <div class="ring" id="ring" style="--v:0"><span id="pc">0%</span></div>
+    <b id="hi">Good morning, Student</b>
+    <p>Continue your journey and achieve your target</p>
+    <div class="chart" id="chart" aria-label="Weekly progress"></div>
+    <div class="sec" style="text-align:left"><h3 style="font-size:15px">Your mentors</h3></div>
+    <div id="mn"></div>
+  </aside>
+</div>
+<input type="file" id="file" accept=".zip" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "api/index.php";
+let user = null, courses = [], found = [], tasks = [], books = [], certs = [], mentors = [], dash = {stats:{}, weekly:[]};
+let mode = "login", pendingTask = null, searchTimer = null;
+
+const $ = s => document.querySelector(s);
+const ini = n => n.split(" ").map(w => w[0]).slice(0, 2).join("");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = m => {const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2200)};
+const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short"});
+const act = fn => fn().catch(e => toast(e.message || "Something went wrong"));
+
+/* ---------- API helper ---------- */
+async function api(route, {method = "GET", body, params = {}} = {}) {
+  const qs = new URLSearchParams({r: route, ...params});
+  const opt = {method, credentials: "same-origin", headers: {"X-Requested-With": "ecms"}};
+  if (body instanceof FormData) opt.body = body;
+  else if (body) {opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body)}
+  const res = await fetch(`${API}?${qs}`, opt);
+  let data = null; try {data = await res.json()} catch {}
+  if (!res.ok) {
+    if (res.status === 401 && route !== "auth.login") {user = null; show("login")}
+    throw new Error((data && data.error) || "Request failed (" + res.status + ")");
+  }
+  return data;
+}
+
+async function refresh() {
+  const [c, t, b, ce, m, d] = await Promise.all([
+    api("courses"), api("tasks"), api("books"), api("certificates"), api("mentors"), api("dashboard")
+  ]);
+  courses = c.courses; tasks = t.tasks; books = b.books; certs = ce.certificates; mentors = m.mentors; dash = d;
+  await searchCourses(); // fills `found` and calls render()
+}
+async function searchCourses() {
+  const p = {q: $("#q").value.trim(), category: $("#cat").value};
+  found = (await api("courses", {params: p})).courses;
+  render();
+}
+
+/* ---------- rendering ---------- */
+function card(c) {
+  const step = c.enrolled && c.progress < 100 ? `<button class="btn ghost" data-step="${c.id}" title="Mark 25% more of the course as done">+25%</button>` : "";
+  return `<article class="course"><div class="thumb" style="background:linear-gradient(135deg,${esc(c.gradient)})">${esc(c.icon)}</div>
+  <span class="tag">${esc(c.category)}</span><h5>${esc(c.title)}</h5>
+  <div class="bar"><i style="width:${c.enrolled ? c.progress : 0}%"></i></div>
+  <div class="row"><div style="display:flex;gap:6px;align-items:center"><div class="av" style="width:24px;height:24px;font-size:10px">${esc(ini(c.instructor))}</div><small>${esc(c.instructor)}</small></div>
+  <div style="display:flex;gap:4px">${step}<button class="btn ${c.enrolled ? 'ghost' : ''}" data-enrol="${c.id}">${c.enrolled ? 'Open' : 'Enrol'}</button></div></div></article>`;
+}
+function render() {
+  $("#all").innerHTML = found.length ? found.map(card).join("") : "<p>No courses match. Try a different search or category.</p>";
+  $("#cnt").textContent = found.length + " found";
+  $("#cont").innerHTML = courses.filter(c => c.enrolled && c.progress < 100).slice(0, 3).map(card).join("");
+  $("#ins").innerHTML = courses.filter(c => c.enrolled).slice(0, 4).map(c =>
+    `<tr><td><b>${esc(c.instructor)}</b></td><td><span class="pill">${esc(c.category)}</span></td><td>${esc(c.title)}</td><td><button class="btn ghost" data-info="${esc(c.instructor)} — ${esc(c.title)}">Show details</button></td></tr>`).join("");
+  $("#tl").innerHTML = tasks.length ? tasks.map(x =>
+    `<div class="item"><div><b>${esc(x.title)}</b><small>${esc(x.category)} · ${esc(x.details)} · Due ${fmtDate(x.due_date)}</small></div>
+    <button class="btn ${x.submitted ? 'done' : ''}" data-task="${x.id}" data-type="${esc(x.type)}" ${x.submitted ? 'disabled' : ''}>${x.submitted ? 'Submitted' : (x.type === 'quiz' ? 'Start quiz' : 'Submit')}</button></div>`).join("")
+    : "<div class='item'>No quizzes or assignments yet. Enrol in a course to see its tasks.</div>";
+  $("#bl").innerHTML = books.map(b =>
+    `<div class="item"><div><b>${esc(b.title)}</b><small>${esc(b.description)}</small></div><button class="btn ghost" data-book="${b.id}" data-has="${b.has_file ? 1 : 0}">Read</button></div>`).join("");
+  $("#cl").innerHTML = certs.length ? certs.map(c =>
+    `<div class="item"><div><b>${esc(c.course)}</b><small>Completed · Issued by RV University · ${esc(c.code)}</small></div><button class="btn" data-cert="${c.id}">Download</button></div>`).join("")
+    : "<div class='item'>Finish a course to earn your first certificate.</div>";
+
+  const s = dash.stats || {};
+  $("#s1").textContent = s.enrolled ?? 0; $("#s2").textContent = s.submitted ?? 0; $("#s3").textContent = s.certificates ?? 0;
+  const avg = s.avg_progress ?? 0;
+  $("#ring").style.setProperty("--v", avg); $("#pc").textContent = avg + "%";
+
+  const pts = (dash.weekly || []).map(w => w.points), mx = Math.max(1, ...pts);
+  $("#chart").innerHTML = (pts.length ? pts : [0,0,0,0,0,0,0]).map(p => `<i style="height:${Math.max(6, Math.round(p / mx * 100))}%"></i>`).join("");
+  $("#mn").innerHTML = mentors.map(m =>
+    `<div class="mini"><div class="av">${esc(ini(m.name))}</div><div>${esc(m.name)}<small>${esc(m.title)}</small></div><button class="btn ${m.following ? 'ghost' : ''}" data-follow="${m.id}">${m.following ? 'Following' : 'Follow'}</button></div>`).join("");
+  const h = new Date().getHours(), g = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  $("#hi").textContent = g + ", " + (user ? user.name : "Student");
+}
+function show(v) {
+  if (!user) v = "login";
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === v));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+function setMode(m) {
+  mode = m; const reg = m === "register";
+  $("#ltitle").textContent = reg ? "Create account" : "Sign in";
+  $("#nm").hidden = !reg; $("#role").hidden = reg;
+  $("#signin").textContent = reg ? "Create account" : "Sign in";
+  $("#swap").textContent = reg ? "Already have an account? Sign in" : "New here? Create an account";
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => act(async () => {
+  if (e.target.closest("#logout")) {
+    await api("auth.logout", {method: "POST"});
+    user = null; courses = found = tasks = books = certs = mentors = []; dash = {stats: {}, weekly: []};
+    render(); show("login"); return toast("Signed out");
+  }
+  if (e.target.closest("#account")) return user ? toast(`${user.name} · ${user.email} · ${user.role}`) : show("login");
+  if (e.target.closest("#swap")) return setMode(mode === "login" ? "register" : "login");
+
+  const g = e.target.closest("[data-v],[data-go]");
+  if (g) return show(g.dataset.v || g.dataset.go);
+
+  const en = e.target.closest("[data-enrol]");
+  if (en) {
+    const c = courses.find(x => x.id === +en.dataset.enrol);
+    if (c && c.enrolled) return toast("Opening course…");
+    await api("enroll", {method: "POST", body: {course_id: +en.dataset.enrol}});
+    toast("Enrolled successfully"); return refresh();
+  }
+  const st = e.target.closest("[data-step]");
+  if (st) {
+    const c = courses.find(x => x.id === +st.dataset.step);
+    const r = await api("progress", {method: "POST", body: {course_id: c.id, progress: Math.min(100, c.progress + 25)}});
+    toast(r.certificate_issued ? "Course completed — certificate issued!" : "Progress saved: " + r.progress + "%");
+    return refresh();
+  }
+  const t = e.target.closest("[data-task]");
+  if (t) {
+    if (t.dataset.type === "assignment") {pendingTask = +t.dataset.task; return $("#file").click()}
+    await api("submit", {method: "POST", body: {task_id: +t.dataset.task}});
+    toast("Submitted"); return refresh();
+  }
+  const b = e.target.closest("[data-book]");
+  if (b) return b.dataset.has === "1" ? window.open(`${API}?r=book&id=${b.dataset.book}`, "_blank") : toast("This e-book hasn't been uploaded yet");
+  const c = e.target.closest("[data-cert]");
+  if (c) return window.open(`${API}?r=certificate&id=${c.dataset.cert}`, "_blank");
+  const f = e.target.closest("[data-follow]");
+  if (f) {await api("mentors.follow", {method: "POST", body: {mentor_id: +f.dataset.follow}}); return refresh()}
+  const i = e.target.closest("[data-info]");
+  if (i) toast(i.dataset.info);
+}));
+
+$("#file").addEventListener("change", ev => act(async () => {
+  const file = ev.target.files[0]; ev.target.value = "";
+  if (!file || pendingTask === null) return;
+  const fd = new FormData(); fd.append("task_id", pendingTask); fd.append("file", file);
+  await api("submit", {method: "POST", body: fd});
+  pendingTask = null; toast("Assignment uploaded"); await refresh();
+}));
+
+const onSearch = () => {if (!user) return; show("courses"); clearTimeout(searchTimer); searchTimer = setTimeout(() => act(searchCourses), 250)};
+$("#q").addEventListener("input", onSearch);
+$("#cat").addEventListener("change", onSearch);
+
+$("#signin").addEventListener("click", () => act(async () => {
+  const name = $("#nm").value.trim(), email = $("#em").value.trim(), password = $("#pw").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return toast("Enter a valid email address");
+  if (password.length < 6) return toast("Password must be at least 6 characters");
+  if (mode === "register" && name.length < 2) return toast("Enter your full name");
+  const res = await api(mode === "login" ? "auth.login" : "auth.register", {
+    method: "POST", body: mode === "login" ? {email, password, role: $("#role").value.toLowerCase()} : {name, email, password}
+  });
+  user = res.user; $("#pw").value = "";
+  await refresh(); show("dash"); toast("Signed in");
+}));
+
+/* ---------- start-up: restore an existing session ---------- */
+(async () => {
+  try {user = (await api("auth.me")).user; await refresh(); show("dash")}
+  catch {user = null; render(); show("login")}
+})();
+</script>
+
+</body>
+</html>
